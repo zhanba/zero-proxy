@@ -1,0 +1,50 @@
+<section class="hero width" aria-labelledby="title">
+  <div class="intro">
+    <p class="eyebrow"><span class="light"></span> Chrome extension</p>
+    <h1 id="title">Switch proxies,<br />site by site<span>.</span></h1>
+    <p class="lead">Use your office proxy for work sites, a local proxy for testing, and a direct connection for everything else.</p>
+    <div class="actions">
+      <a class="primary" href="{{install}}">{{action}} <span aria-hidden="true">↗</span></a>
+      <a class="tour-link" href="#tour">Take a tour <span aria-hidden="true">↓</span></a>
+    </div>
+  </div>
+  <fieldset class="demo">
+    <legend class="sr">Try a sample proxy profile</legend>
+    <span class="caption">Profile demo</span>
+    <input type="radio" name="mode" id="auto" checked />
+    <label for="auto">Auto Switch</label>
+    <input type="radio" name="mode" id="direct" />
+    <label for="direct">Direct</label>
+    <input type="radio" name="mode" id="fixed" />
+    <label for="fixed">Local proxy</label>
+    <div class="drawing">
+      <div class="auto">{{auto}}</div>
+      <div class="direct">{{direct}}</div>
+      <div class="fixed">{{fixed}}</div>
+    </div>
+    <div class="route" aria-live="polite">
+      <span class="auto">docs.example.com <b>→</b> Local proxy</span>
+      <span class="direct">docs.example.com <b>→</b> Direct</span>
+      <span class="fixed">docs.example.com <b>→</b> 127.0.0.1:7890</span>
+    </div>
+  </fieldset>
+</section>
+<section class="tour width" id="tour" aria-labelledby="tour-title">
+  <h2 id="tour-title">Inside Ziglane</h2>
+  <fieldset class="showcase">
+    <legend class="sr">Explore extension screens</legend>
+    {{screens}}
+  </fieldset>
+</section>
+<section class="notes width" aria-label="Before you install">
+  <div>
+    <h2>Bring your own proxy.</h2>
+    <p>Use HTTP, HTTPS, SOCKS4, SOCKS5 or a trusted PAC script. Ziglane manages your settings and leaves your connection alone until you choose a profile.</p>
+    <a href="/support">Setup and troubleshooting <span aria-hidden="true">→</span></a>
+  </div>
+  <div>
+    <h2>Your rules stay local.</h2>
+    <p>Profiles and rules live in your browser. Site tools are off until you opt in. There's no account to create or browsing log to clear.</p>
+    <a href="/privacy">Read the privacy policy <span aria-hidden="true">→</span></a>
+  </div>
+</section>

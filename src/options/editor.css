@@ -1,0 +1,118 @@
+.editor {
+  width: min(536px, calc(100vw - 28px));
+}
+.editor hr {
+  margin: 0;
+}
+.kind-select,
+.segments {
+  display: flex;
+  gap: 10px;
+}
+.kind-select button,
+.segments button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  flex: 1;
+  background: var(--surface);
+  font-size: 13px;
+  border: 1px solid var(--strong-line);
+  padding: 14px 3px;
+  border-radius: 9px;
+  font-weight: 520;
+  color: var(--body);
+}
+.segments button {
+  padding: 8px 10px;
+}
+.color-fields button {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--tint);
+  color: white;
+  display: grid;
+  place-items: center;
+}
+.kind-select button:hover,
+.segments button:hover {
+  background: var(--soft);
+}
+.kind-select button[aria-pressed="true"],
+.segments button[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--highlight);
+}
+.color-fields,
+.separate {
+  font-weight: 500;
+  font-size: 13.5px;
+  color: var(--body);
+}
+.color-fields {
+  gap: 13px;
+}
+.color-fields span {
+  margin-right: 8px;
+}
+.color-fields button[aria-pressed="true"] {
+  box-shadow:
+    0 0 0 2px var(--surface),
+    0 0 0 3.5px var(--tint);
+}
+.color-fields svg {
+  stroke-width: 2.7;
+}
+.server-fields {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 112px 1fr 88px;
+}
+.server-block {
+  display: grid;
+  gap: 12px;
+  border-radius: 10px;
+  background: var(--soft);
+  padding: 12px;
+}
+.server-block .row,
+.separate {
+  justify-content: space-between;
+}
+.modal-content .code {
+  font-size: 13px;
+  line-height: 1.6;
+}
+@media (max-width: 510px) {
+  .kind-select button {
+    flex-direction: column;
+    font-size: 12px;
+  }
+  .color-fields {
+    gap: 9px;
+  }
+  .color-fields button {
+    width: 19px;
+    height: 19px;
+  }
+  .color-fields span {
+    margin-right: 2px;
+    font-size: 12px;
+  }
+  .server-fields {
+    grid-template-columns: minmax(0, 1fr) 96px;
+  }
+  .host-field {
+    grid-area: 2 / 1 / auto / -1;
+  }
+  .modal-content {
+    padding-inline: 17px;
+  }
+  .modal-heading,
+  .modal-footer {
+    padding-inline: 17px;
+  }
+}

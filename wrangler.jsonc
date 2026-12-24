@@ -1,0 +1,12 @@
+{
+  "name": "ziglane-site",
+  "compatibility_date": "2026-07-21",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "ziglane.ryannz.com", "custom_domain": true }],
+  "assets": {
+    "directory": "./artifacts/site",
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

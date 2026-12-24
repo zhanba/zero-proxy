@@ -1,0 +1,227 @@
+body {
+  /* The toolbar sizes its window from the intrinsic document width. */
+  width: 352px;
+  background: var(--surface);
+}
+body.standalone {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 100dvh;
+  background: var(--canvas);
+}
+.standalone #root {
+  border-radius: 13px;
+  box-shadow: var(--overlay-shadow);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  width: min(352px, 100vw);
+}
+.popup {
+  background: var(--surface);
+  max-height: 595px;
+  display: flex;
+  flex-direction: column;
+}
+.popup header,
+.popup footer {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-shrink: 0;
+}
+.popup header {
+  padding: 12px 13px 12px 18px;
+}
+.popup-tools {
+  gap: 2px;
+}
+.pac-recovery {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  flex-shrink: 0;
+  color: var(--body);
+  padding: 12px 20px;
+  font-size: 12px;
+  line-height: 1.5;
+  border-bottom: 1px solid var(--line);
+}
+.popup .brand {
+  font-size: 18px;
+  gap: 8px;
+}
+.popup .brand img {
+  width: 24px;
+  height: 24px;
+}
+.popup .overline {
+  font-size: 10px;
+  letter-spacing: 0.065em;
+}
+.popup .warning {
+  margin: 0 12px 12px;
+  font-size: 12px;
+  overflow: auto;
+  max-height: 90px;
+  flex-shrink: 0;
+}
+.popup-active {
+  position: relative;
+  isolation: isolate;
+  flex: none;
+  padding: 17px 20px 15px;
+  overflow: hidden;
+  border-block: 1px solid var(--line);
+  background: light-dark(#f6f6f1, #30302d);
+}
+.popup-active::before {
+  content: "";
+  inset: 0;
+  position: absolute;
+  z-index: -2;
+  background-image: radial-gradient(circle, light-dark(#c5c4ba, #494945) 0.85px, transparent 1px);
+  background-size: 11px 11px;
+  mask-image: linear-gradient(90deg, transparent 22%, black 80%);
+}
+.popup-active .device {
+  width: 146px;
+  height: auto;
+  position: absolute;
+  right: -4px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: -1;
+  mask-image: linear-gradient(to right, transparent, #000 17%);
+}
+.popup-active .overline {
+  color: var(--body);
+  gap: 7px;
+}
+.popup-active .status-dot {
+  height: 7px;
+  width: 7px;
+}
+.popup-active h2 {
+  font-size: 22px;
+  line-height: 1.35;
+  letter-spacing: -0.043em;
+  margin: 5px 0 0;
+  width: calc(100% - 110px);
+}
+.popup-site {
+  font: 500 11px / 1.45 var(--mono);
+  letter-spacing: -0.024em;
+  gap: 3px;
+  color: var(--body);
+  margin-top: 6px;
+  max-width: calc(100% - 110px);
+}
+.popup-site .truncate:first-child {
+  flex: 0 1 auto;
+  min-width: 40px;
+}
+.popup-list {
+  display: flex;
+  flex-direction: column;
+  padding: 9px;
+  gap: 1px;
+  max-height: 345px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.popup-item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 42px;
+  position: relative;
+  flex: none;
+  font-size: 14px;
+  font-weight: 535;
+  border-radius: 6px;
+  padding: 6px 12px 6px 8px;
+  gap: 10px;
+  letter-spacing: -0.016em;
+}
+.popup-item:hover {
+  background: var(--soft);
+}
+.popup-item[aria-pressed="true"] {
+  color: var(--accent);
+  background: var(--highlight);
+  font-weight: 610;
+}
+.popup-item[aria-pressed="true"] .selected-check {
+  stroke-width: 2.3;
+}
+.popup-item.divider {
+  margin-top: 12px;
+}
+.popup-item.divider::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: 10px;
+  right: 10px;
+  height: 1px;
+  background: var(--line);
+}
+.popup-item .profile-icon {
+  width: 29px;
+  height: 29px;
+}
+.popup-item small {
+  font: 500 11px var(--mono);
+  letter-spacing: -0.015em;
+}
+.popup footer {
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  padding: 15px 18px;
+}
+.popup footer .link {
+  color: var(--body);
+  font-size: 12.5px;
+}
+.popup footer .link:hover {
+  color: var(--accent);
+}
+.popup-edit {
+  border-top: 1px solid var(--line);
+  padding: 12px 20px 18px;
+  overflow: auto;
+  gap: 14px;
+}
+.popup-edit .row {
+  margin-left: -7px;
+  gap: 6px;
+}
+.popup-edit h2 {
+  font-size: 18px;
+}
+.site-host {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--soft);
+  border-radius: 6px;
+  padding: 11px 12px;
+  overflow-wrap: anywhere;
+  font: 500 13px var(--mono);
+}
+.toast-container {
+  bottom: 12px;
+}
+@media (max-width: 320px) {
+  .popup footer {
+    padding-inline: 12px;
+  }
+  .popup footer .link {
+    font-size: 12px;
+  }
+  .popup-active .device {
+    right: -17px;
+  }
+}

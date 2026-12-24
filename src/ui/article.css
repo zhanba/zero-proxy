@@ -1,0 +1,44 @@
+.article {
+  width: min(100% - 40px, 700px);
+  margin: 0 auto;
+  padding: clamp(36px, 7vw, 84px) 0;
+  overflow-wrap: anywhere;
+}
+.article h1 {
+  font-size: clamp(34px, 6vw, 52px);
+  line-height: 1.08;
+  letter-spacing: -0.055em;
+}
+.article h2 {
+  font-size: clamp(21px, 4vw, 26px);
+  line-height: 1.22;
+  letter-spacing: -0.035em;
+  margin-top: 40px;
+}
+.article p {
+  color: var(--body);
+  font: 17px / 1.67 var(--sans);
+  margin-top: 16px;
+}
+.article a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.article a:hover {
+  text-decoration-thickness: 2px;
+}
+.article .home {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 18px;
+  font-weight: 660;
+  letter-spacing: -0.035em;
+  text-decoration: none;
+  color: var(--text);
+  margin-bottom: 44px;
+}
+.article .home:hover {
+  color: var(--accent);
+}

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f8f8f3" />
+    <title>{{title}}</title>
+    <meta name="description" content="{{description}}" />
+    <link rel="canonical" href="{{canonical}}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Ziglane" />
+    <meta property="og:title" content="{{title}}" />
+    <meta property="og:description" content="{{description}}" />
+    <meta property="og:url" content="{{canonical}}" />
+    <meta property="og:image" content="{{origin}}/share.png" />
+    <meta property="og:image:alt" content="The Ziglane logo and a miniature network switch on a field of orange." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/mark.svg" type="image/svg+xml" />
+    <link rel="preload" href="/geist.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/site.css" />
+  </head>
+  <body>
+    <header class="width">
+      <a class="brand" href="/" aria-label="Ziglane home"><img alt="" src="/mark.svg" width="35" height="35" /> Ziglane</a>
+      <nav aria-label="Main">
+        <a href="/support">Support</a>
+        <a href="/privacy">Privacy</a>
+        <a href="{{github}}" class="out">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+    <main>{{body}}</main>
+    <footer class="width">
+      <a href="/" class="signature"><img alt="" src="/mark.svg" width="22" height="22" /> Ziglane <span>v{{version}}</span></a>
+      <nav aria-label="More">
+        <a href="{{github}}/blob/main/docs/compatibility.md">Compatibility</a>
+        <a href="/support">Support</a>
+        <a href="/privacy">Privacy policy</a>
+      </nav>
+    </footer>
+  </body>
+</html>

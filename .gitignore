@@ -1,0 +1,14 @@
+node_modules/
+dist/
+artifacts/
+playwright-report/
+test-results/
+coverage/
+.cache/
+.DS_Store
+*.local
+*.log
+.wrangler/
+.env
+.env.*
+.dev.vars*
