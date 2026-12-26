@@ -8,8 +8,10 @@ const origin = 'https://ziglane.ryannz.com'
 const github = 'https://github.com/zhanba/zero-proxy'
 const read = (file) => readFile(file, 'utf8')
 const { version } = JSON.parse(await read('package.json'))
-const store = process.env.CHROME_STORE_URL
-if (store && !/^https:\/\/chromewebstore\.google\.com\/detail\/(?:[a-z0-9-]+\/)?[a-p]{32}$/.test(store))
+const store =
+  process.env.CHROME_STORE_URL ||
+  'https://chromewebstore.google.com/detail/fedeogocmohgfcjeaeajmlkfidlbgeie'
+if (!/^https:\/\/chromewebstore\.google\.com\/detail\/(?:[a-z0-9-]+\/)?[a-p]{32}$/.test(store))
   throw new Error('Use the published Chrome Web Store detail URL.')
 
 const screens = [
@@ -68,8 +70,8 @@ const home = fill(await read('site/home.html'), {
   auto: device('auto'),
   direct: device('direct'),
   fixed: device('fixed'),
-  install: store || `${github}#install-or-upgrade`,
-  action: store ? 'View in Chrome Web Store' : 'Install from source',
+  install: store,
+  action: 'Add to Chrome',
   screens: screens
     .map(
       ([id, title, description, alt], i) => `

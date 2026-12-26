@@ -2,7 +2,7 @@
 
 Switch between your own proxies in Chrome. Choose a profile from the toolbar, route specific sites through a proxy and see which rule handles a URL before changing your browser settings.
 
-[Website](https://ziglane.ryannz.com/) · [Support](SUPPORT.md) · [Privacy](PRIVACY.md) · [ZeroOmega compatibility](docs/compatibility.md) · [Release notes](CHANGELOG.md)
+**[Add to Chrome](https://chromewebstore.google.com/detail/fedeogocmohgfcjeaeajmlkfidlbgeie)** · [Website](https://ziglane.ryannz.com/) · [Support](SUPPORT.md) · [Privacy](PRIVACY.md) · [ZeroOmega compatibility](docs/compatibility.md) · [Release notes](CHANGELOG.md)
 
 ![Profiles with Auto Switch selected, pinned profiles on the left and active routing settings on the right](docs/overview.png)
 
@@ -12,7 +12,11 @@ These screenshots show the installed extension with example settings. **A fresh 
 
 ## Install or upgrade
 
-The current build targets Chrome 125 or later using Manifest V3. It is available from source. Use Node.js 22.18 or later in the 22.x line, or Node.js 24+, with npm.
+[Install Ziglane from the Chrome Web Store](https://chromewebstore.google.com/detail/fedeogocmohgfcjeaeajmlkfidlbgeie) in Chrome 125 or later. Pin Ziglane to the toolbar and open **Manage profiles** to configure your proxy.
+
+### Build from source
+
+Ziglane uses Manifest V3. Use Node.js 22.18 or later in the 22.x line, or Node.js 24+, with npm.
 
 ```sh
 git clone https://github.com/zhanba/zero-proxy.git
@@ -112,4 +116,4 @@ npm run package
 
 ## Public website
 
-Run `npm run site` to generate the website in `artifacts/site/`. The privacy page and bundled extension policy both come from `PRIVACY.md`. The support page comes from `SUPPORT.md`. With the Wrangler CLI installed, run `wrangler dev --local --port 5488` and then `npm run site:check` in another terminal. Use the published detail URL in `CHROME_STORE_URL` when building the website after store approval. Without that value, the install button links to the source instructions.
+Run `npm run site` to generate the website in `artifacts/site/`. The privacy page and bundled extension policy both come from `PRIVACY.md`. The support page comes from `SUPPORT.md`. With the Wrangler CLI installed, run `wrangler dev --local --port 5488` and then `npm run site:check` in another terminal. The install button defaults to the published Ziglane listing. Set `CHROME_STORE_URL` to override it for a different listing.

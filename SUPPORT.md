@@ -4,7 +4,7 @@ Ziglane switches Chrome between proxy settings you provide. It works without an 
 
 ## How do I get started?
 
-See the [installation guide](https://github.com/zhanba/zero-proxy#install-or-upgrade). A new install leaves your browser settings alone. Open Manage profiles, edit Local proxy and enter your server’s protocol, hostname and port. The example ports 7890 and 1080 only work if a service is listening there.
+[Add Ziglane to Chrome](https://chromewebstore.google.com/detail/fedeogocmohgfcjeaeajmlkfidlbgeie) or follow the [installation guide](https://github.com/zhanba/zero-proxy#install-or-upgrade). A new install leaves your browser settings alone. Open Manage profiles, edit Local proxy and enter your server’s protocol, hostname and port. The example ports 7890 and 1080 only work if a service is listening there.
 
 ## What if sites stop loading?
 
