@@ -553,3 +553,80 @@ footer nav {
     content: none;
   }
 }
+.migration-link {
+  display: inline-block;
+  margin-top: 20px;
+  font-size: 15px;
+  color: var(--accent);
+}
+.migration-link:hover {
+  text-decoration: underline;
+}
+.migration .demo {
+  grid-template-columns: 1.1fr 1.2fr 0.9fr;
+}
+.migration fieldset.demo input + label {
+  font-size: clamp(12px, 1.1vw, 15px);
+}
+.migration #auto:checked ~ .drawing .bypass,
+.migration .demo input:checked + label::before {
+  display: none;
+}
+.walkthrough {
+  display: grid;
+  grid-template-columns: 40% 54%;
+  gap: 6%;
+  margin-top: 40px;
+  color: var(--body);
+  line-height: 1.6;
+}
+.walkthrough ol {
+  margin: 0;
+  padding-left: 30px;
+  list-style: decimal-leading-zero;
+}
+.walkthrough li {
+  padding-left: 10px;
+}
+.walkthrough li::marker {
+  font: 500 14px var(--mono);
+  color: var(--accent);
+}
+.walkthrough h3 {
+  margin: 0 0 6px;
+  font-size: 21px;
+  letter-spacing: -0.035em;
+  color: var(--text);
+}
+.walkthrough li + li {
+  margin-top: 22px;
+}
+.walkthrough img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+.walkthrough figcaption {
+  margin-top: 14px;
+  font-size: 15px;
+}
+@media (max-width: 810px) {
+  .walkthrough {
+    grid-template-columns: 100%;
+    gap: 28px;
+  }
+}
+@media (max-width: 440px) {
+  .migration .demo {
+    grid-template-columns: 1fr;
+    overflow: hidden;
+  }
+  .migration fieldset.demo input + label {
+    grid-row: auto;
+    grid-column: 1;
+    font-size: 14px;
+    border-left: none;
+    border-radius: 0;
+  }
+}

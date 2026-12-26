@@ -1,0 +1,59 @@
+<section class="hero width migration" aria-labelledby="title">
+  <div class="intro">
+    <p class="eyebrow"><span class="light"></span> Migration guide · Chrome 125+</p>
+    <h1 id="title">Move to Ziglane<span>.</span></h1>
+    <p class="lead">Import your SwitchyOmega or ZeroOmega settings into Ziglane for Chrome. Preview your backup, review skipped rules and check where each site would go before switching on a profile.</p>
+    <div class="actions">
+      <a class="primary" href="{{install}}">Add to Chrome <span aria-hidden="true">↗</span></a>
+      <a class="tour-link" href="#steps">Start the guide <span aria-hidden="true">↓</span></a>
+    </div>
+  </div>
+  <fieldset class="demo">
+    <legend class="sr">Choose a sample host to see its route</legend>
+    <span class="caption">Try a sample host</span>
+    <input type="radio" name="host" id="auto" checked />
+    <label for="auto">docs.example.com</label>
+    <input type="radio" name="host" id="direct" />
+    <label for="direct">status.example.com</label>
+    <input type="radio" name="host" id="fixed" />
+    <label for="fixed">example.org</label>
+    <div class="drawing" aria-hidden="true">
+      <div class="auto">{{auto}}</div>
+      <div class="bypass">{{direct}}</div>
+    </div>
+    <div class="route" aria-live="polite">
+      <span class="auto">02 · Domain match <b>→</b> Local proxy</span>
+      <span class="direct">01 · Exact host <b>→</b> Direct</span>
+      <span class="fixed">No match <b>→</b> Direct (fallback)</span>
+    </div>
+  </fieldset>
+</section>
+<section class="tour width" id="steps" aria-labelledby="steps-title">
+  <h2 id="steps-title">Check your setup before switching</h2>
+  <div class="walkthrough">
+    <ol>
+      <li><h3>Save the original</h3><p>Export your SwitchyOmega or ZeroOmega settings as JSON or a Base64 .bak file. Keep a copy. If you already use Ziglane, back up its settings too.</p></li>
+      <li><h3>Preview the import</h3><p>Open Ziglane’s <strong>Backups → Choose backup</strong>. Review skipped entries. Merge keeps your active selection. Replace clears active and startup selections.</p></li>
+      <li><h3>Check three hosts</h3><p>In <strong>Route tester</strong>, select the imported Auto Switch profile. Try a matching domain, an exception and an unrelated site. The first matching rule wins.</p></li>
+      <li><h3>Switch over</h3><p>Disable the old proxy extension in Chrome before activating your Ziglane profile. Visit a known site to check the connection.</p></li>
+    </ol>
+    <figure>
+      <a href="/route-tester.png"><img src="/route-tester.png" alt="Route tester shows docs.example.com matching rule 2 and using Local proxy. Open full screenshot." width="1280" height="800" /></a>
+      <figcaption>Route tester checks rules locally without visiting the site. It skips custom PAC scripts and cannot verify server availability.</figcaption>
+    </figure>
+  </div>
+</section>
+<section class="notes width" aria-label="Migration limits and recovery">
+  <div>
+    <h2>What carries over?</h2>
+    <p>Ziglane can import common fixed proxies, PAC profiles, host rules and single-target lists. You supply the proxy server. Saved passwords and cloud sync settings stay behind.</p>
+    <p>Review nested profiles, regular expressions and time rules separately. Refresh remote lists manually in Rules. Only fetch lists and PAC files from sources you trust.</p>
+    <a href="{{github}}/blob/main/docs/compatibility.md">Full compatibility table <span aria-hidden="true">↗</span></a>
+  </div>
+  <div>
+    <h2>Need to switch back?</h2>
+    <p>In Ziglane’s Settings, select <strong>Restore default</strong> and set Startup profile to <strong>Keep last selection</strong>. Disable Ziglane in Chrome, then turn your previous extension back on.</p>
+    <p>Keep your original backup private. It may contain credentials or secret subscription URLs. Ziglane is an independent project.</p>
+    <a href="/support">Setup and troubleshooting <span aria-hidden="true">→</span></a>
+  </div>
+</section>

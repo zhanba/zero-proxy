@@ -5,7 +5,7 @@ import { documentBody } from './documents.ts'
 
 const dest = 'artifacts/site'
 const origin = 'https://ziglane.ryannz.com'
-const github = 'https://github.com/zhanba/zero-proxy'
+const github = 'https://github.com/zhanba/ziglane'
 const read = (file) => readFile(file, 'utf8')
 const { version } = JSON.parse(await read('package.json'))
 const store =
@@ -87,6 +87,18 @@ await page(
   'Switch between your own proxies, route sites by rule, and test routing decisions locally in Chrome.',
   home,
 )
+const migration = 'switchyomega-alternative'
+await page(
+  migration,
+  'SwitchyOmega alternative for Chrome · Migrate to Ziglane',
+  'Move from SwitchyOmega or ZeroOmega to Ziglane. Preview a backup, check compatibility and test proxy rules locally before switching.',
+  fill(await read('site/migration.html'), {
+    github,
+    install: store,
+    auto: device('auto'),
+    direct: device('direct'),
+  }),
+)
 await page(
   'privacy',
   'Privacy policy · Ziglane',
@@ -109,7 +121,7 @@ await emit('site.css', `${await read('src/ui/article.css')}\n${await read('site/
 await emit('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`)
 await emit(
   'sitemap.xml',
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['', 'support', 'privacy'].map((page) => `<url><loc>${origin}/${page}</loc></url>`).join('\n')}\n</urlset>\n`,
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['', migration, 'support', 'privacy'].map((page) => `<url><loc>${origin}/${page}</loc></url>`).join('\n')}\n</urlset>\n`,
 )
 const copies = [
   ['public/mark.svg'],

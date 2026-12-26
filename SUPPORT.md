@@ -4,7 +4,7 @@ Ziglane switches Chrome between proxy settings you provide. It works without an 
 
 ## How do I get started?
 
-[Add Ziglane to Chrome](https://chromewebstore.google.com/detail/fedeogocmohgfcjeaeajmlkfidlbgeie) or follow the [installation guide](https://github.com/zhanba/zero-proxy#install-or-upgrade). A new install leaves your browser settings alone. Open Manage profiles, edit Local proxy and enter your server’s protocol, hostname and port. The example ports 7890 and 1080 only work if a service is listening there.
+[Add Ziglane to Chrome](https://chromewebstore.google.com/detail/fedeogocmohgfcjeaeajmlkfidlbgeie) or follow the [installation guide](https://github.com/zhanba/ziglane#install-or-upgrade). A new install leaves your browser settings alone. Open Manage profiles, edit Local proxy and enter your server’s protocol, hostname and port. The example ports 7890 and 1080 only work if a service is listening there.
 
 ## What if sites stop loading?
 
@@ -30,10 +30,10 @@ For a PAC script, check its trusted source and its top-level FindProxyForURL fun
 
 ## Can I bring an existing setup?
 
-Export a backup first. In Backups choose a JSON or .bak file, review the warnings and merge or replace the profiles. Imported profiles require explicit activation. See the [compatibility guide](https://github.com/zhanba/zero-proxy/blob/main/docs/compatibility.md) for supported formats and limits.
+Follow the [SwitchyOmega and ZeroOmega migration guide](https://ziglane.ryannz.com/switchyomega-alternative). Export a backup first. In Backups choose a JSON or .bak file, review the warnings and merge or replace the profiles. Imported profiles require explicit activation. See the [compatibility guide](https://github.com/zhanba/ziglane/blob/main/docs/compatibility.md) for supported formats and limits.
 
 ## How do I report an issue?
 
-[Open a GitHub issue](https://github.com/zhanba/zero-proxy/issues/new) with your browser and extension versions, operating system, profile type, steps, expected result and what happened. Use example.com and made-up addresses to reproduce the issue. Remove tokens and personal details from screenshots. Issues are public. Do not attach a real backup or include private network information.
+[Open a GitHub issue](https://github.com/zhanba/ziglane/issues/new) with your browser and extension versions, operating system, profile type, steps, expected result and what happened. Use example.com and made-up addresses to reproduce the issue. Remove tokens and personal details from screenshots. Issues are public. Do not attach a real backup or include private network information.
 
 See the [privacy policy](https://ziglane.ryannz.com/privacy) for storage, network requests and deletion controls.

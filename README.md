@@ -19,8 +19,8 @@ These screenshots show the installed extension with example settings. **A fresh 
 Ziglane uses Manifest V3. Use Node.js 22.18 or later in the 22.x line, or Node.js 24+, with npm.
 
 ```sh
-git clone https://github.com/zhanba/zero-proxy.git
-cd zero-proxy
+git clone https://github.com/zhanba/ziglane.git
+cd ziglane
 npm ci
 npm run build
 ```
@@ -61,6 +61,8 @@ To give control back to the browser, choose **Restore default** in Settings. If 
 [Chromium’s proxy rules](https://chromium.googlesource.com/chromium/src/+/HEAD/net/docs/proxy.md) implicitly bypass loopback, link-local and unspecified addresses. HTTPS omits paths and queries when passing URLs to PAC. Use domain or host rules for secure sites.
 
 ## Migrate from ZeroOmega
+
+[Follow the SwitchyOmega and ZeroOmega migration guide](https://ziglane.ryannz.com/switchyomega-alternative) to preview the steps and try sample routes.
 
 Export a JSON or Base64 `.bak` backup from [ZeroOmega](https://github.com/zero-peak/ZeroOmega) or SwitchyOmega. Keep the original file.
 

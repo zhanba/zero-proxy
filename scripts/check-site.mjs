@@ -18,7 +18,7 @@ try {
       issues.push([response.url(), response.status()])
   })
   await mkdir('.cache', { recursive: true })
-  for (const path of ['/', '/privacy', '/support', '/missing-page']) {
+  for (const path of ['/', '/switchyomega-alternative', '/privacy', '/support', '/missing-page']) {
     const response = await page.goto(path)
     assert.equal(response.status(), path === '/missing-page' ? 404 : 200)
     if (response.status() === 200) {
@@ -35,6 +35,26 @@ try {
       await page.setViewportSize({ width, height: 900 })
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
       assert.ok(overflow <= 0, `${path} exceeds ${width}px by ${overflow}px`)
+      if (path === '/switchyomega-alternative' && [1440, 390, 320].includes(width)) {
+        await page.screenshot({ path: `.cache/guide-${width}.png` })
+        for (const [host, result] of [
+          ['status.example.com', 'Exact host → Direct'],
+          ['example.org', 'Direct (fallback)'],
+          ['docs.example.com', 'Domain match → Local proxy'],
+        ]) {
+          await page.getByText(host, { exact: true }).click()
+          await expect(page.locator('.route > span:visible')).toContainText(result)
+          await expect(page.locator('.drawing svg:visible')).toHaveCount(1)
+        }
+        await expect(page.locator('.primary')).toHaveAttribute(
+          'href',
+          /^https:\/\/chromewebstore\.google\.com\/detail\//,
+        )
+        await expect(page.locator('header .out')).toHaveAttribute(
+          'href',
+          'https://github.com/zhanba/ziglane',
+        )
+      }
       if (path === '/' && (width === 1440 || width === 390)) {
         await page.screenshot({ path: `.cache/site-${width}.png` })
         await page.getByRole('link', { name: 'Take a tour' }).click()
@@ -75,6 +95,8 @@ try {
       await expect(page.locator('.showcase .detail:visible')).toHaveCount(1)
     }
   }
+  await page.locator('.migration-link').click()
+  await expect(page).toHaveURL(`${origin}/switchyomega-alternative`)
   await page.locator('header').getByText('Support').click()
   await expect(page.locator('h1')).toHaveText('Ziglane support')
   await page.locator('footer').getByText('Privacy policy').click()

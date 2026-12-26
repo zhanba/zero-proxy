@@ -32,7 +32,7 @@ Turn off Site tools in Settings under Privacy. Revoke list access under Rule lis
 
 The [Ziglane website](https://ziglane.ryannz.com/) serves static files through Cloudflare. The site includes no analytics scripts, advertising or tracking cookies from Ziglane. Cloudflare processes ordinary request information such as IP addresses and requested paths to deliver and protect the site. See [Cloudflare’s privacy policy](https://www.cloudflare.com/privacypolicy/).
 
-For questions or deletion requests about information you have shared publicly, contact the maintainer through [GitHub Issues](https://github.com/zhanba/zero-proxy/issues). Issues are public and subject to [GitHub’s privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement). Never post a full backup, credentials, private addresses or subscription links.
+For questions or deletion requests about information you have shared publicly, contact the maintainer through [GitHub Issues](https://github.com/zhanba/ziglane/issues). Issues are public and subject to [GitHub’s privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement). Never post a full backup, credentials, private addresses or subscription links.
 
 ## Limited use
 
